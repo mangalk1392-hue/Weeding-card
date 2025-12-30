@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<title>Wedding Invitation</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body{
+    margin:0;
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:linear-gradient(135deg,#ff9a9e,#fad0c4);
+    font-family: 'Segoe UI', sans-serif;
+    overflow:hidden;
+}
+
+.card{
+    width:320px;
+    height:420px;
+    perspective:1200px;
+}
+
+.inner{
+    width:100%;
+    height:100%;
+    position:relative;
+    transform-style:preserve-3d;
+    transition:transform 1.2s;
+}
+
+.card.open .inner{
+    transform:rotateY(180deg);
+}
+
+.page{
+    position:absolute;
+    width:100%;
+    height:100%;
+    backface-visibility:hidden;
+    border-radius:20px;
+    box-shadow:0 15px 30px rgba(0,0,0,0.3);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    flex-direction:column;
+    padding:20px;
+    text-align:center;
+}
+
+/* First Page */
+.front{
+    background:linear-gradient(145deg,#fff1eb,#ace0f9);
+}
+
+.front h1{
+    color:#b30059;
+    font-size:26px;
+    margin-bottom:10px;
+}
+
+.front h2{
+    font-size:20px;
+    color:#333;
+}
+
+.front p{
+    margin-top:25px;
+    font-size:14px;
+    color:#555;
+    animation:blink 1.5s infinite;
+}
+
+/* Second Page */
+.back{
+    background:linear-gradient(145deg,#fdfbfb,#ebedee);
+    transform:rotateY(180deg);
+}
+
+.back h2{
+    color:#b30059;
+    margin-bottom:15px;
+}
+
+.back p{
+    font-size:16px;
+    margin:6px 0;
+    color:#333;
+}
+
+@keyframes blink{
+    0%,100%{opacity:1;}
+    50%{opacity:0.4;}
+}
+</style>
+</head>
+
+<body>
+
+<div class="card" onclick="openCard()">
+    <div class="inner">
+
+        <!-- First Page -->
+        <div class="page front">
+            <h1>💐 Wedding Invitation 💐</h1>
+            <h2>Ravi Singh</h2>
+            <h2>❤️</h2>
+            <h2>Khushbu Singh</h2>
+            <p>Tap to Open Card</p>
+        </div>
+
+        <!-- Second Page -->
+        <div class="page back">
+            <h2>शुभ विवाह कार्यक्रम</h2>
+            <p>🌸 शुभ तिलक – 25/04/2026</p>
+            <p>🌼 शुभ हल्दी – 27/04/2026</p>
+            <p>💍 शुभ विवाह – 28/04/2026</p>
+            <p style="margin-top:20px;">आपका हार्दिक स्वागत है 🙏</p>
+        </div>
+
+    </div>
+</div>
+
+<script>
+function openCard(){
+    document.querySelector('.card').classList.toggle('open');
+}
+</script>
+
+</body>
+</html>
